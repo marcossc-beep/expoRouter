@@ -1,0 +1,94 @@
+# Documentação Expo Router com Drawer (Menu Hambúrguer)
+
+## 1. Por que instalar essas dependências?
+
+- **@react-navigation/drawer**: Permite criar navegação do tipo Drawer (menu lateral/hambúrguer) no React Native/Expo.
+- **@react-navigation/native**: Núcleo da navegação, obrigatório para qualquer tipo de navegação no React Navigation.
+- **@react-navigation/native-stack**: Permite navegação do tipo Stack, usada internamente pelo Drawer.
+- **react-native-gesture-handler**: Necessário para lidar com gestos (arrastar o menu, etc). Obrigatório para navegação Drawer.
+- **react-native-reanimated**: Usado para animações suaves no Drawer e outros componentes de navegação.
+
+Essas dependências são exigidas pelo Expo Router quando você usa o `<Drawer />` para criar um menu hambúrguer.
+
+---
+
+## 2. Como criar navegação com Drawer (menu hambúrguer)
+
+1. **No arquivo `app/_layout.js`, use:**
+
+```js
+import { Drawer } from 'expo-router/drawer';
+
+export default function Layout() {
+  return <Drawer />;
+}
+```
+
+2. **Crie arquivos de rota na pasta `app/`:**
+- `app/index.js` → será a tela inicial (rota "/")
+- `app/sobre.js` → será a tela "Sobre" (rota "/sobre")
+
+O Expo Router cria automaticamente as rotas do menu com base nesses arquivos.
+
+---
+
+## 3. Como editar o estilo do Drawer
+
+Você pode personalizar o Drawer usando as propriedades do componente. Exemplo:
+
+```js
+import { Drawer } from 'expo-router/drawer';
+
+export default function Layout() {
+  return (
+    <Drawer
+      screenOptions={{
+        drawerStyle: { backgroundColor: '#f0f0f0', width: 240 },
+        headerStyle: { backgroundColor: '#6200ee' },
+        headerTintColor: '#fff',
+        drawerActiveTintColor: '#6200ee',
+        drawerInactiveTintColor: '#333',
+      }}
+    />
+  );
+}
+```
+
+Veja mais opções em: https://reactnavigation.org/docs/drawer-navigator#options
+
+---
+
+## 4. Como mudar o nome "index" para "Início" no menu
+
+No arquivo da tela (por exemplo, `app/index.js`), exporte um objeto `screenOptions` ou `options`:
+
+```js
+export default function HomeScreen() {
+  return (
+    // ...seu conteúdo...
+  );
+}
+
+export const screenOptions = {
+  title: 'Início', // Nome que aparece no menu e no header
+};
+```
+
+Ou, se preferir, use `options`:
+
+```js
+export const options = {
+  title: 'Início',
+};
+```
+
+---
+
+## 5. Referências úteis
+- [Expo Router Drawer Docs](https://expo.github.io/router/docs/guides/drawer)
+- [React Navigation Drawer Docs](https://reactnavigation.org/docs/drawer-navigator)
+- [Personalização Drawer](https://reactnavigation.org/docs/drawer-navigator#options)
+
+---
+
+Pronto! Agora você sabe por que instalar cada dependência, como criar e personalizar o menu hambúrguer, e como mudar o nome das rotas no menu.
